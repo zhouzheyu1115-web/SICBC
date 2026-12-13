@@ -116,8 +116,25 @@ bash run.sh all --from-stage select --config "$cfg"
 
 若对接或 PLIP 任务全部失败，流程会中止。查看工作目录中 `vina_results.csv` 或 `plip_summary.csv` 的 `error` 列。若任务执行成功但零命中，请核对筛选阈值和过滤记录。
 
-## 7. 代码与模型来源
+## 7. 项目结构与第三方组件
 
 - `config/` 保存三套运行配置，`scripts/` 实现数据处理、阶段衔接和结果汇总。
 - `targets/` 提供两个构象的结构、受体、口袋和参考配体，`weights/` 保存预训练权重及特征缓存。
-- `vendor/` 收录第三方推理组件。项目使用 [PSICHIC](https://doi.org/10.1038/s42256-024-00847-1) 与 [PBCNet 2.0](https://doi.org/10.1038/s41589-026-02241-x) 的预训练模型，提交内容不含训练流程。组件来源和许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+- `vendor/` 收录第三方模型和工具的推理组件。各组件的来源、版权和许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+
+## 8. 模型源码、致谢与参考文献
+
+感谢 Huan Yee Koh 及其合作者公开 PSICHIC 的模型代码和预训练权重，也感谢 Jie Yu、Xia Sheng 及其合作者公开 PBCNet 2.0 的实现和预训练权重。这些工作使我们能够在同一套筛选流程中完成分子初筛与候选重排序。
+
+本项目沿用两个团队发布的预训练模型，负责数据处理、模型推理衔接、双构象筛选和结果汇总。仓库仅收录推理所需的组件，完整实现与训练说明请参阅原作者仓库。
+
+| 模型 | 原作者代码仓库 | 本项目中的用途 |
+|---|---|---|
+| PSICHIC [1] | [huankoh/PSICHIC](https://github.com/huankoh/PSICHIC) | [根据蛋白质序列与分子 SMILES 预测亲和力，用于初筛](scripts/screen_psichic.py) |
+| PBCNet 2.0 [2] | [YuJie-0202/PBCNet2.0](https://github.com/YuJie-0202/PBCNet2.0) | [比较候选分子与参考配体的相对结合亲和力，用于重排序](scripts/rescore_pbcnet.py) |
+
+### 参考文献
+
+[1] Koh, H. Y., Nguyen, A. T. N., Pan, S., May, L. T. & Webb, G. I. [Physicochemical graph neural network for learning protein–ligand interaction fingerprints from sequence data](https://doi.org/10.1038/s42256-024-00847-1). *Nature Machine Intelligence* **6**, 673–687 (2024).
+
+[2] Yu, J., Sheng, X., Fan, Z. et al. [Atomic-level protein–ligand recognition with PBCNet2.0 for probe discovery](https://doi.org/10.1038/s41589-026-02241-x). *Nature Chemical Biology* **22**, 1299–1310 (2026).
