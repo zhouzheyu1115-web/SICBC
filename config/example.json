@@ -1,0 +1,106 @@
+{
+  "work_dir": "work_example",
+  "results_dir": "results_example",
+  "environments": {
+    "psichic": "sicbc-psichic",
+    "chem": "sicbc-chem",
+    "pbcnet": "sicbc-pbcnet"
+  },
+  "library": {
+    "url": "https://imgcdn.yicai.com/ibiws/files/2026/06/639183240490380000.zip",
+    "archive": "downloads/library.zip",
+    "extract_dir": "downloads/raw",
+    "patterns": [
+      "examples.csv"
+    ],
+    "chunk_size": 100000,
+    "limit": 4,
+    "qc": {
+      "largest_fragment": true,
+      "min_heavy_atoms": 1,
+      "max_heavy_atoms": null
+    },
+    "input_dir": "data"
+  },
+  "psichic": {
+    "weights": "weights/PSICHIC",
+    "protein_cache": "weights/PSICHIC/protein_dict_chainA.pt",
+    "device": "cuda:0",
+    "batch_size": 4,
+    "chunk_size": 4
+  },
+  "vina": {
+    "binary": "vendor/AutoDock-Vina/bin/vina",
+    "cutoff": -9.0,
+    "workers": 4,
+    "cpu_per_job": 1,
+    "exhaustiveness": 2,
+    "num_modes": 3,
+    "seed": 42,
+    "timeout": 240
+  },
+  "pbcnet": {
+    "weights": "weights/PBCNet2.pth",
+    "device": "cuda:0",
+    "batch_size": 16,
+    "aggregate": "mean"
+  },
+  "plip": {
+    "workers": 2,
+    "mutation_sites": [
+      "TRP:A:781",
+      "ASN:A:815",
+      "TYR:A:941"
+    ],
+    "dna_receptor": true
+  },
+  "targets": {
+    "8V1Q": {
+      "state": "open",
+      "chain": "A",
+      "structure": "targets/8V1Q/structure.pdb",
+      "receptor": "targets/8V1Q/receptor.pdbqt",
+      "plip_receptor": "targets/8V1Q/receptor_plip.pdb",
+      "pocket": "targets/8V1Q/pocket.pdb",
+      "reference": "targets/8V1Q/reference.sdf",
+      "center": [
+        140.7965,
+        144.9083333333,
+        125.9435
+      ],
+      "size": [
+        24,
+        24,
+        24
+      ]
+    },
+    "8V1R": {
+      "state": "closed",
+      "chain": "A",
+      "structure": "targets/8V1R/structure.pdb",
+      "receptor": "targets/8V1R/receptor.pdbqt",
+      "plip_receptor": "targets/8V1R/receptor_plip.pdb",
+      "pocket": "targets/8V1R/pocket.pdb",
+      "reference": "targets/8V1R/reference.sdf",
+      "center": [
+        147.3020344828,
+        144.9361034483,
+        124.9246896552
+      ],
+      "size": [
+        26,
+        26,
+        26
+      ]
+    }
+  },
+  "selection": {
+    "score_threshold": 0.0,
+    "aggregate": "min",
+    "histogram_bins": 80,
+    "suggested_candidate_count": 4
+  },
+  "shortlist": {
+    "top_k": 100
+  }
+}

@@ -1,0 +1,19 @@
+name: sicbc-psichic
+channels: [conda-forge]
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu118
+      - --find-links https://data.pyg.org/whl/torch-2.1.0+cu118.html
+      - torch==2.1.0+cu118
+      - torch-geometric==2.6.1
+      - torch-scatter==2.1.2+pt21cu118
+      - torch-sparse==0.6.18+pt21cu118
+      - fair-esm==2.0.0
+      - numpy==1.24.4
+      - pandas==2.0.3
+      - scipy==1.10.1
+      - rdkit==2024.3.5
+      - biopython==1.83
+      - tqdm

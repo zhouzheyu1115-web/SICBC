@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+work*/
+results*/
+downloads/
+*.sqlite
+*.pkl
+.DS_Store
